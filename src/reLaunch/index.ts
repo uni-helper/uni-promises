@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/router?id=relaunch
  */
-export const reLaunch = promisify(uni.reLaunch);
+export const reLaunch: Promisified<typeof uni.reLaunch> = promisify(
+  uni.reLaunch
+);

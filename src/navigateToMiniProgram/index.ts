@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/other/open-miniprogram?id=navigatetominiprogram
  */
-export const navigateToMiniProgram = promisify(uni.navigateToMiniProgram);
+export const navigateToMiniProgram: Promisified<
+  typeof uni.navigateToMiniProgram
+> = promisify(uni.navigateToMiniProgram);

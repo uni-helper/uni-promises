@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/canvas/canvasPutImageData.html
  */
-export const canvasPutImageData = promisify(uni.canvasPutImageData);
+export const canvasPutImageData: Promisified<typeof uni.canvasPutImageData> =
+  promisify(uni.canvasPutImageData);

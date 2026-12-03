@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/other/get-extconfig?id=getextconfig
  */
-export const getExtConfig = promisify(uni.getExtConfig);
+export const getExtConfig: Promisified<typeof uni.getExtConfig> = promisify(
+  uni.getExtConfig
+);

@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/router?id=navigateback
  */
-export const navigateBack = promisify(uni.navigateBack);
+export const navigateBack: Promisified<typeof uni.navigateBack> = promisify(
+  uni.navigateBack
+);

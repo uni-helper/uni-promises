@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,4 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/plugins/share?id=share
  */
-export const share = promisify(uni.share);
+export const share: Promisified<typeof uni.share> = promisify(uni.share);

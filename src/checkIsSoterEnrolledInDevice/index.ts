@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,6 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/authentication?id=checkissoterenrolledindevice
  */
-export const checkIsSoterEnrolledInDevice = promisify(
-  uni.checkIsSoterEnrolledInDevice
-);
+export const checkIsSoterEnrolledInDevice: Promisified<
+  typeof uni.checkIsSoterEnrolledInDevice
+> = promisify(uni.checkIsSoterEnrolledInDevice);

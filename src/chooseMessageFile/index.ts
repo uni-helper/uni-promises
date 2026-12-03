@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -9,4 +10,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.chooseMessageFile.html
  */
-export const chooseMessageFile = promisify(uni.chooseMessageFile);
+export const chooseMessageFile: Promisified<typeof uni.chooseMessageFile> =
+  promisify(uni.chooseMessageFile);

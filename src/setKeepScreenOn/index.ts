@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/brightness?id=setkeepscreenon
  */
-export const setKeepScreenOn = promisify(uni.setKeepScreenOn);
+export const setKeepScreenOn: Promisified<typeof uni.setKeepScreenOn> =
+  promisify(uni.setKeepScreenOn);

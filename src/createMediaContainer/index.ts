@@ -5,4 +5,6 @@
  *
  * 文档 https://uniapp.dcloud.net.cn/api/media/media-container.html
  */
-export const createMediaContainer = () => uni.createMediaContainer();
+export const createMediaContainer = (): ReturnType<
+  typeof uni.createMediaContainer
+> => uni.createMediaContainer();

@@ -7,4 +7,5 @@ export const createCanvasContext = (
   canvasId: string,
   // biome-ignore lint/suspicious/noExplicitAny: Work as expected.
   componentInstance?: any
-) => uni.createCanvasContext(canvasId, componentInstance);
+): ReturnType<typeof uni.createCanvasContext> =>
+  uni.createCanvasContext(canvasId, componentInstance);

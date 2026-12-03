@@ -1,14 +1,19 @@
 import type { DownloadFilePromise } from "../types";
 import { mountTaskMethodToPromise, noop } from "../utils";
 
+type DownloadFileOptions = Parameters<typeof uni.downloadFile>[0];
+type DownloadFileResult = Parameters<
+  NonNullable<DownloadFileOptions["success"]>
+>[0];
+
 /**
  * 下载文件
  *
  * 文档 https://uniapp.dcloud.net.cn/api/request/network-file?id=downloadfile
  */
-export function downloadFile<T = UniApp.DownloadSuccessData>(
-  urlOrOptions: string | UniApp.DownloadFileOption,
-  options?: UniApp.DownloadFileOption
+export function downloadFile<T = DownloadFileResult>(
+  urlOrOptions: string | DownloadFileOptions,
+  options?: DownloadFileOptions
 ) {
   const _options =
     typeof urlOrOptions === "string"
@@ -20,7 +25,7 @@ export function downloadFile<T = UniApp.DownloadSuccessData>(
         };
   const { success, fail } = _options;
 
-  let task: UniApp.DownloadTask | undefined;
+  let task: object | undefined;
   const promise: DownloadFilePromise<T> = new Promise((resolve, reject) => {
     _options.success = (r) => {
       success?.(r);

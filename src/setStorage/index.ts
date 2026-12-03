@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/storage/storage?id=setstorage
  */
-export const setStorage = promisify(uni.setStorage);
+export const setStorage: Promisified<typeof uni.setStorage> = promisify(
+  uni.setStorage
+);

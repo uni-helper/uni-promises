@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/location/location-change.html#stoplocationupdate
  */
-export const stopLocationUpdate = promisify(uni.stopLocationUpdate);
+export const stopLocationUpdate: Promisified<typeof uni.stopLocationUpdate> =
+  promisify(uni.stopLocationUpdate);

@@ -3,4 +3,6 @@
  *
  * 文档 https://uniapp.dcloud.net.cn/api/media/background-audio-manager?id=getbackgroundaudiomanager
  */
-export const getBackgroundAudioManager = () => uni.getBackgroundAudioManager();
+export const getBackgroundAudioManager = (): ReturnType<
+  typeof uni.getBackgroundAudioManager
+> => uni.getBackgroundAudioManager();

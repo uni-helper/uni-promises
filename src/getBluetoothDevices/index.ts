@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/bluetooth?id=getbluetoothdevices
  */
-export const getBluetoothDevices = promisify(uni.getBluetoothDevices);
+export const getBluetoothDevices: Promisified<typeof uni.getBluetoothDevices> =
+  promisify(uni.getBluetoothDevices);

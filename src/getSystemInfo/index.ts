@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/info?id=getsysteminfo
  */
-export const getSystemInfo = promisify(uni.getSystemInfo);
+export const getSystemInfo: Promisified<typeof uni.getSystemInfo> = promisify(
+  uni.getSystemInfo
+);

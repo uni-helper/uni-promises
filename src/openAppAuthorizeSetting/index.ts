@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/openappauthorizesetting
  */
-export const openAppAuthorizeSetting = promisify(uni.openAppAuthorizeSetting);
+export const openAppAuthorizeSetting: Promisified<
+  typeof uni.openAppAuthorizeSetting
+> = promisify(uni.openAppAuthorizeSetting);

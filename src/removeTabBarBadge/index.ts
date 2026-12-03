@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/ui/tabbar?id=removetabbarbadge
  */
-export const removeTabBarBadge = promisify(uni.removeTabBarBadge);
+export const removeTabBarBadge: Promisified<typeof uni.removeTabBarBadge> =
+  promisify(uni.removeTabBarBadge);

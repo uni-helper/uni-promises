@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/ble?id=closebleconnection
  */
-export const closeBLEConnection = promisify(uni.closeBLEConnection);
+export const closeBLEConnection: Promisified<typeof uni.closeBLEConnection> =
+  promisify(uni.closeBLEConnection);

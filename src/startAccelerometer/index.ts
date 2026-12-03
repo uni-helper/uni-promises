@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/accelerometer.html#startaccelerometer
  */
-export const startAccelerometer = promisify(uni.startAccelerometer);
+export const startAccelerometer: Promisified<typeof uni.startAccelerometer> =
+  promisify(uni.startAccelerometer);

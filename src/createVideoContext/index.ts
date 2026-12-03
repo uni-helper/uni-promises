@@ -3,6 +3,9 @@
  *
  * 文档 https://uniapp.dcloud.net.cn/api/media/video-context?id=createvideocontext
  */
-// biome-ignore lint/suspicious/noExplicitAny: Work as expected.
-export const createVideoContext = (videoId: string, componentInstance?: any) =>
+export const createVideoContext = (
+  videoId: string,
+  // biome-ignore lint/suspicious/noExplicitAny: Work as expected.
+  componentInstance?: any
+): ReturnType<typeof uni.createVideoContext> =>
   uni.createVideoContext(videoId, componentInstance);

@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/compass.html#stopcompass
  */
-export const stopCompass = promisify(uni.stopCompass);
+export const stopCompass: Promisified<typeof uni.stopCompass> = promisify(
+  uni.stopCompass
+);

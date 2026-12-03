@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/canvas/canvasToTempFilePath.html
  */
-export const canvasToTempFilePath = promisify(uni.canvasToTempFilePath);
+export const canvasToTempFilePath: Promisified<
+  typeof uni.canvasToTempFilePath
+> = promisify(uni.canvasToTempFilePath);

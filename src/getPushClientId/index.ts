@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/plugins/push.html#getpushclientid
  */
-export const getPushClientId = promisify(uni.getPushClientId);
+export const getPushClientId: Promisified<typeof uni.getPushClientId> =
+  promisify(uni.getPushClientId);

@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,6 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/bluetooth?id=stopbluetoothdevicesdiscovery
  */
-export const stopBluetoothDevicesDiscovery = promisify(
-  uni.stopBluetoothDevicesDiscovery
-);
+export const stopBluetoothDevicesDiscovery: Promisified<
+  typeof uni.stopBluetoothDevicesDiscovery
+> = promisify(uni.stopBluetoothDevicesDiscovery);

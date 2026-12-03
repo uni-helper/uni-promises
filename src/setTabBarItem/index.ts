@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/ui/tabbar?id=settabbaritem
  */
-export const setTabBarItem = promisify(uni.setTabBarItem);
+export const setTabBarItem: Promisified<typeof uni.setTabBarItem> = promisify(
+  uni.setTabBarItem
+);

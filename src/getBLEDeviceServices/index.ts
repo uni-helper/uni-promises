@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/ble?id=getbledeviceservices
  */
-export const getBLEDeviceServices = promisify(uni.getBLEDeviceServices);
+export const getBLEDeviceServices: Promisified<
+  typeof uni.getBLEDeviceServices
+> = promisify(uni.getBLEDeviceServices);

@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/vibrate?id=vibratelong
  */
-export const vibrateLong = promisify(uni.vibrateLong);
+export const vibrateLong: Promisified<typeof uni.vibrateLong> = promisify(
+  uni.vibrateLong
+);

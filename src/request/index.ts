@@ -1,14 +1,17 @@
 import type { RequestPromise } from "../types";
 import { mountTaskMethodToPromise, noop } from "../utils";
 
+type RequestOptions = Parameters<typeof uni.request>[0];
+type RequestResult = Parameters<NonNullable<RequestOptions["success"]>>[0];
+
 /**
  * 发起网络请求
  *
  * 文档 https://uniapp.dcloud.net.cn/api/request/request?id=request
  */
-export function request<T = UniApp.RequestSuccessCallbackResult>(
-  urlOrOptions: string | UniApp.RequestOptions,
-  options?: UniApp.RequestOptions
+export function request<T = RequestResult>(
+  urlOrOptions: string | RequestOptions,
+  options?: RequestOptions
 ) {
   const _options =
     typeof urlOrOptions === "string"
@@ -20,7 +23,7 @@ export function request<T = UniApp.RequestSuccessCallbackResult>(
         };
   const { success, fail } = _options;
 
-  let task: UniApp.RequestTask | undefined;
+  let task: object | undefined;
   const promise: RequestPromise<T> = new Promise((resolve, reject) => {
     _options.success = (r) => {
       success?.(r);

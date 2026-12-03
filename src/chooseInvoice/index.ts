@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -10,4 +11,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://developers.weixin.qq.com/miniprogram/dev/api/open-api/invoice/wx.chooseInvoice.html
  */
-export const chooseInvoice = promisify(uni.chooseInvoice);
+export const chooseInvoice: Promisified<typeof uni.chooseInvoice> = promisify(
+  uni.chooseInvoice
+);

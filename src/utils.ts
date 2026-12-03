@@ -4,13 +4,26 @@ import type {
   UploadFilePromise,
 } from "./types";
 
-// 作为 complete 回调的占位符。request/uploadFile/downloadFile 需要重写 options.success/fail，
-// 用 noop 保证 complete 始终有值，避免向原始 API 传入 undefined。
+// complete 回调的占位符。
+// request、uploadFile 和 downloadFile 要重写 success 和 fail。
+// 这里给 complete 一个空函数，避免把 undefined 传给原生 API。
 // biome-ignore lint/suspicious/noEmptyBlockStatements: Work as expected.
 export function noop() {}
 
-// 将回调式 uni API 包装成 Promise。保留调用方传入的 success/fail 回调，同时用 resolve/reject 衔接 Promise。
-// 泛型从原始 success 回调的入参类型推导出 Promise 的 resolve 值，使每个 API 无需手写返回类型。
+// 公开的 Promise 化签名统一写成 `Promisified<typeof uni.xxx>`。
+// 原因：uni-app 和 uni-app x 的类型名不同。
+// 例如 uni-app 用 `UniApp.RequestOptions`，uni-app x 用全局的 `RequestOptions<T>`。
+// 这样 dist 的 d.ts 只包含相对 `uni` 的表达式，两套类型包都能解析。
+// biome-ignore lint/suspicious/noExplicitAny: Work as expected.
+export type Promisified<F extends (...args: any) => void> = (
+  ...args: Parameters<F>
+) => Promise<
+  Parameters<NonNullable<NonNullable<Parameters<F>[0]>["success"]>>[0]
+>;
+
+// 把回调式 uni API 包装成 Promise。
+// 它保留调用方传入的 success 和 fail 回调，并用 resolve 和 reject 衔接 Promise。
+// Promise 的值从 success 回调的入参推导，所以每个 API 不用手写返回类型。
 // biome-ignore lint/suspicious/noExplicitAny: Work as expected.
 export function promisify<F extends (...args: any) => void>(callback: F) {
   return (...args: Parameters<F>) => {
@@ -36,15 +49,17 @@ export function promisify<F extends (...args: any) => void>(callback: F) {
   };
 }
 
-// 把 task 上的事件监听与 abort 挂载到返回的 Promise 上，使调用方在 await 之外仍能订阅进度/头部并主动取消任务，
-// 与原生 uni.request/uploadFile/downloadFile 返回 task 的用法保持一致。
-export function mountTaskMethodToPromise<T = UniApp.GeneralCallbackResult>(
-  task?: UniApp.RequestTask | UniApp.UploadTask | UniApp.DownloadTask,
+// 把 task 的事件监听和 abort 挂到返回的 Promise 上。
+// 这样调用方在 await 之外也能订阅进度和响应头，也能取消任务。
+// 用法与原生 uni.request、uploadFile、downloadFile 返回 task 时一致。
+export function mountTaskMethodToPromise<T = { errMsg: string }>(
+  task?: object,
   promise?: RequestPromise<T> | DownloadFilePromise<T> | UploadFilePromise<T>
 ) {
   if (!(task && promise)) {
     return;
   }
+  const source = task as Record<string, unknown>;
   for (const fn of [
     "onHeadersReceived",
     "offHeadersReceived",
@@ -53,13 +68,16 @@ export function mountTaskMethodToPromise<T = UniApp.GeneralCallbackResult>(
     "onProgressUpdate",
     "offProgressUpdate",
   ] as const) {
-    if (fn in task) {
-      // @ts-expect-error no types
-      promise[fn] = task[fn].bind(task);
+    const method = source[fn];
+    if (typeof method === "function") {
+      // @ts-expect-error 各任务的同名方法签名不同，统一挂到 Promise 上
+      promise[fn] = method.bind(task);
     }
   }
   promise.abort = () => {
-    task?.abort();
+    if (task && "abort" in task && typeof task.abort === "function") {
+      task.abort();
+    }
     return promise;
   };
 }

@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/key?id=getselectedtextrange
  */
-export const getSelectedTextRange = promisify(uni.getSelectedTextRange);
+export const getSelectedTextRange: Promisified<
+  typeof uni.getSelectedTextRange
+> = promisify(uni.getSelectedTextRange);

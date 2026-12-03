@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/plugins/push.html#createpushmessage
  */
-export const createPushMessage = promisify(uni.createPushMessage);
+export const createPushMessage: Promisified<typeof uni.createPushMessage> =
+  promisify(uni.createPushMessage);

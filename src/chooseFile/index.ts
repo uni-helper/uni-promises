@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -7,4 +8,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/media/file?id=chooseFile
  */
-export const chooseFile = promisify(uni.chooseFile);
+export const chooseFile: Promisified<typeof uni.chooseFile> = promisify(
+  uni.chooseFile
+);

@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 /**
  * 设置是否打开调试开关
@@ -6,4 +7,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/other/set-enable-debug?id=setenabledebug
  */
-export const setEnableDebug = promisify(uni.setEnableDebug);
+export const setEnableDebug: Promisified<typeof uni.setEnableDebug> = promisify(
+  uni.setEnableDebug
+);

@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,6 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/authentication?id=checkissupportsoterauthentication
  */
-export const checkIsSupportSoterAuthentication = promisify(
-  uni.checkIsSupportSoterAuthentication
-);
+export const checkIsSupportSoterAuthentication: Promisified<
+  typeof uni.checkIsSupportSoterAuthentication
+> = promisify(uni.checkIsSupportSoterAuthentication);

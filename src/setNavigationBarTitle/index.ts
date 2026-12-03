@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/ui/navigationbar?id=setnavigationbartitle
  */
-export const setNavigationBarTitle = promisify(uni.setNavigationBarTitle);
+export const setNavigationBarTitle: Promisified<
+  typeof uni.setNavigationBarTitle
+> = promisify(uni.setNavigationBarTitle);

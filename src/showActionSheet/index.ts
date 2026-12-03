@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/ui/prompt?id=showactionsheet
  */
-export const showActionSheet = promisify(uni.showActionSheet);
+export const showActionSheet: Promisified<typeof uni.showActionSheet> =
+  promisify(uni.showActionSheet);

@@ -9,4 +9,5 @@ export const createLivePlayerContext = (
   livePlayerId: string,
   // biome-ignore lint/suspicious/noExplicitAny: Work as expected.
   componentInstance?: any
-) => uni.createLivePlayerContext(livePlayerId, componentInstance);
+): ReturnType<typeof uni.createLivePlayerContext> =>
+  uni.createLivePlayerContext(livePlayerId, componentInstance);

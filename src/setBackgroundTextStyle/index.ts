@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/ui/bgcolor?id=setbackgroundtextstyle
  */
-export const setBackgroundTextStyle = promisify(uni.setBackgroundTextStyle);
+export const setBackgroundTextStyle: Promisified<
+  typeof uni.setBackgroundTextStyle
+> = promisify(uni.setBackgroundTextStyle);

@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/router?id=redirectto
  */
-export const redirectTo = promisify(uni.redirectTo);
+export const redirectTo: Promisified<typeof uni.redirectTo> = promisify(
+  uni.redirectTo
+);

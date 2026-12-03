@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/file/file?id=opendocument
  */
-export const openDocument = promisify(uni.openDocument);
+export const openDocument: Promisified<typeof uni.openDocument> = promisify(
+  uni.openDocument
+);

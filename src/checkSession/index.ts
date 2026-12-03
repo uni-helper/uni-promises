@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/plugins/login?id=unichecksession
  */
-export const checkSession = promisify(uni.checkSession);
+export const checkSession: Promisified<typeof uni.checkSession> = promisify(
+  uni.checkSession
+);

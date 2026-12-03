@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/clipboard?id=setclipboarddata
  */
-export const setClipboardData = promisify(uni.setClipboardData);
+export const setClipboardData: Promisified<typeof uni.setClipboardData> =
+  promisify(uni.setClipboardData);

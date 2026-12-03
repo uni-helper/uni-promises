@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/request/request
  */
-export const configMTLS = promisify(uni.configMTLS);
+export const configMTLS: Promisified<typeof uni.configMTLS> = promisify(
+  uni.configMTLS
+);

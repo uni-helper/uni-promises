@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/contact?id=addphonecontact
  */
-export const addPhoneContact = promisify(uni.addPhoneContact);
+export const addPhoneContact: Promisified<typeof uni.addPhoneContact> =
+  promisify(uni.addPhoneContact);

@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/ui/navigationbar?id=hidenavigationbarloading
  */
-export const hideNavigationBarLoading = promisify(uni.hideNavigationBarLoading);
+export const hideNavigationBarLoading: Promisified<
+  typeof uni.hideNavigationBarLoading
+> = promisify(uni.hideNavigationBarLoading);

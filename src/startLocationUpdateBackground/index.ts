@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,6 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/location/location-change.html#startlocationupdatebackground
  */
-export const startLocationUpdateBackground = promisify(
-  uni.startLocationUpdateBackground
-);
+export const startLocationUpdateBackground: Promisified<
+  typeof uni.startLocationUpdateBackground
+> = promisify(uni.startLocationUpdateBackground);

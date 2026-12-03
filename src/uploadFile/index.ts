@@ -1,14 +1,19 @@
 import type { UploadFilePromise } from "../types";
 import { mountTaskMethodToPromise, noop } from "../utils";
 
+type UploadFileOptions = Parameters<typeof uni.uploadFile>[0];
+type UploadFileResult = Parameters<
+  NonNullable<UploadFileOptions["success"]>
+>[0];
+
 /**
  * 上传文件
  *
  * 文档 https://uniapp.dcloud.net.cn/api/request/network-file?id=uploadfile
  */
-export function uploadFile<T = UniApp.UploadFileSuccessCallbackResult>(
-  urlOrOptions: string | UniApp.UploadFileOption,
-  options?: UniApp.UploadFileOption
+export function uploadFile<T = UploadFileResult>(
+  urlOrOptions: string | UploadFileOptions,
+  options?: UploadFileOptions
 ) {
   const _options =
     typeof urlOrOptions === "string"
@@ -20,7 +25,7 @@ export function uploadFile<T = UniApp.UploadFileSuccessCallbackResult>(
         };
   const { success, fail } = _options;
 
-  let task: UniApp.UploadTask | undefined;
+  let task: object | undefined;
   const promise: UploadFilePromise<T> = new Promise((resolve, reject) => {
     _options.success = (r) => {
       success?.(r);

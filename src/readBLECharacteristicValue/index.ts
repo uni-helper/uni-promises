@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,6 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/ble?id=readblecharacteristicvalue
  */
-export const readBLECharacteristicValue = promisify(
-  uni.readBLECharacteristicValue
-);
+export const readBLECharacteristicValue: Promisified<
+  typeof uni.readBLECharacteristicValue
+> = promisify(uni.readBLECharacteristicValue);

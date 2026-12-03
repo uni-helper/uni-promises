@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -9,4 +10,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/ble?id=setBLEMTU
  */
-export const setBLEMTU = promisify(uni.setBLEMTU);
+export const setBLEMTU: Promisified<typeof uni.setBLEMTU> = promisify(
+  uni.setBLEMTU
+);

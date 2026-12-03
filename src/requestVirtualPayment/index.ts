@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/plugins/virtualPayment.html
  */
-export const requestVirtualPayment = promisify(uni.requestVirtualPayment);
+export const requestVirtualPayment: Promisified<
+  typeof uni.requestVirtualPayment
+> = promisify(uni.requestVirtualPayment);

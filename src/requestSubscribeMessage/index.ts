@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -40,4 +41,6 @@ import { promisify } from "../utils";
  * 文档
  * https://developers.weixin.qq.com/miniprogram/dev/api/open-api/subscribe-message/wx.requestSubscribeMessage.html
  */
-export const requestSubscribeMessage = promisify(uni.requestSubscribeMessage);
+export const requestSubscribeMessage: Promisified<
+  typeof uni.requestSubscribeMessage
+> = promisify(uni.requestSubscribeMessage);

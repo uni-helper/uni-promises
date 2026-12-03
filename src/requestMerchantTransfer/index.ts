@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/plugins/request-merchant-transfer.html
  */
-export const requestMerchantTransfer = promisify(uni.requestMerchantTransfer);
+export const requestMerchantTransfer: Promisified<
+  typeof uni.requestMerchantTransfer
+> = promisify(uni.requestMerchantTransfer);

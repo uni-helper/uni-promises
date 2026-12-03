@@ -3,4 +3,6 @@
  *
  * 文档 https://uniapp.dcloud.net.cn/api/media/audio-context?id=createinneraudiocontext
  */
-export const createInnerAudioContext = () => uni.createInnerAudioContext();
+export const createInnerAudioContext = (): ReturnType<
+  typeof uni.createInnerAudioContext
+> => uni.createInnerAudioContext();

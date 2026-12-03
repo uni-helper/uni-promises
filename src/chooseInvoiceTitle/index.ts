@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,5 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/other/invoice-title?id=chooseinvoicetitle
  */
-export const chooseInvoiceTitle = promisify(uni.chooseInvoiceTitle);
+export const chooseInvoiceTitle: Promisified<typeof uni.chooseInvoiceTitle> =
+  promisify(uni.chooseInvoiceTitle);

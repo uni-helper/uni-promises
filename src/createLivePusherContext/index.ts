@@ -7,4 +7,5 @@ export const createLivePusherContext = (
   livePusherId: string,
   // biome-ignore lint/suspicious/noExplicitAny: Work as expected.
   componentInstance?: any
-) => uni.createLivePusherContext(livePusherId, componentInstance);
+): ReturnType<typeof uni.createLivePusherContext> =>
+  uni.createLivePusherContext(livePusherId, componentInstance);

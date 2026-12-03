@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/system/barcode?id=scancode
  */
-export const scanCode = promisify(uni.scanCode);
+export const scanCode: Promisified<typeof uni.scanCode> = promisify(
+  uni.scanCode
+);

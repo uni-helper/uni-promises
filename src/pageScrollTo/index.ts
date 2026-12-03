@@ -1,3 +1,4 @@
+import type { Promisified } from "../utils";
 import { promisify } from "../utils";
 
 /**
@@ -5,4 +6,6 @@ import { promisify } from "../utils";
  *
  * 文档 https://uniapp.dcloud.net.cn/api/ui/scroll?id=pagescrollto
  */
-export const pageScrollTo = promisify(uni.pageScrollTo);
+export const pageScrollTo: Promisified<typeof uni.pageScrollTo> = promisify(
+  uni.pageScrollTo
+);

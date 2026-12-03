@@ -3,4 +3,6 @@
  *
  * 文档 https://uniapp.dcloud.net.cn/api/media/camera-context
  */
-export const createCameraContext = () => uni.createCameraContext();
+export const createCameraContext = (): ReturnType<
+  typeof uni.createCameraContext
+> => uni.createCameraContext();
