@@ -1,6 +1,8 @@
+import { getRecorderManager } from "../getRecorderManager";
+
 /**
- * 录音管理
+ * 获取全局唯一的录音管理器
  *
- * 文档 https://uniapp.dcloud.net.cn/api/media/record-manager?id=getrecordermanager
+ * @deprecated 使用 `getRecorderManager` 代替。
  */
-export const getRecordManager = () => uni.getRecorderManager();
+export const getRecordManager = getRecorderManager;

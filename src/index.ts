@@ -1,4 +1,3 @@
-// biome-ignore lint/performance/noBarrelFile: Work as expected.
 export * from "./addPhoneContact";
 export * from "./authorize";
 export * from "./canvasGetImageData";
@@ -56,6 +55,7 @@ export * from "./getLocation";
 export * from "./getNetworkType";
 export * from "./getProvider";
 export * from "./getPushClientId";
+export * from "./getRecorderManager";
 export * from "./getRecordManager";
 export * from "./getSavedFileInfo";
 export * from "./getSavedFileList";
