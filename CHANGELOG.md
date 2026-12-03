@@ -1,5 +1,16 @@
 # 改动日志
 
+## 0.6.0 (2026-12-03)
+
+- feat: 适配 uni-app x。类型声明同时兼容 `@dcloudio/types` 和 `@dcloudio/uni-app-x`
+- feat: 新增 `getRecorderManager`。`getRecordManager` 已废弃
+- fix: `connectSocket`、`closeSocket`、`sendSocketMessage` 返回 Promise
+- fix: `createMapContext` 只包装平台实际提供的方法。缺失方法不再导致整次调用 reject
+- fix: `createMapContext` 的类型不再写死 `UniApp.*`
+- ci: 新增 `typecheck:uni-app-x`
+- build: 升级 pnpm 12.25.1、biome 2.6.9、ultracite 8.3.2、tsdown 0.23.8；移除 `devEngines`
+- docs: 更新注释和文档
+
 ## 0.5.3 (2026-11-01)
 
 - chore: 更新代码注释

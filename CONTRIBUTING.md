@@ -6,13 +6,13 @@
 
 ## 环境要求
 
-| 依赖 | 版本 |
-| --- | --- |
-| Node.js | 开发用 `26`（[.node-version](./.node-version)，`package.json#devEngines` 同样写死 `26`）。发布出去的包只要求 `>=14.18`（`package.json#engines`） |
-| 包管理器 | `pnpm@12.16.1`（通过 `packageManager` 字段固定，启用 Corepack 后使用，不要混用 npm/yarn） |
-| Git | 行尾统一为 LF（见 [.editorconfig](./.editorconfig)） |
+| 依赖     | 版本                                                                                                    |
+| -------- | ------------------------------------------------------------------------------------------------------- |
+| Node.js  | 开发用 `26`（[.node-version](./.node-version)）。发布出去的包只要求 `>=14.18`（`package.json#engines`） |
+| 包管理器 | `pnpm@12.25.1`（通过 `packageManager` 字段固定，启用 Corepack 后使用，不要混用 npm/yarn）               |
+| Git      | 行尾统一为 LF（见 [.editorconfig](./.editorconfig)）                                                    |
 
-版本对不上时 `devEngines` 只会打印警告，不会拦住安装，所以别指望它帮你发现用错了 Node 版本。
+Node 版本以 `.node-version` 为准。
 
 ## 拉取代码并安装依赖
 
@@ -30,30 +30,35 @@ pnpm install
 ```text
 .
 ├── .github/workflows/
-│   ├── ci.yml        # push 到 main 和 PR 时跑构建、检查、类型检查
+│   ├── ci.yml        # push 到 main 和 PR 时跑构建、检查和两套类型检查
 │   └── release.yml   # 推送 v* tag 时发 GitHub Release 并发布到 npm
 ├── src/
 │   ├── index.ts      # 桶文件，按字母序导出全部 API
-│   ├── utils.ts      # promisify、mountTaskMethodToPromise、noop
+│   ├── utils.ts      # promisify、Promisified、mountTaskMethodToPromise、noop
 │   ├── types.ts      # task 类 API 的 Promise 类型（TaskPromise 等）
 │   └── <apiName>/    # 每个 API 一个目录，内部 index.ts 即封装实现
+├── scripts/
+│   └── check-uni-app-x.ts # 过滤第三方类型错误后检查两套类型
 ├── dist/             # 构建产物（发布到 npm 的内容，git 忽略）
 ├── biome.jsonc       # 继承 ultracite/biome/core
 ├── tsdown.config.ts  # 构建配置
+├── tsconfig.uni-app-x.json # 源码在 @dcloudio/uni-app-x 下的类型检查
+├── tsconfig.uni-app-x-dist.json # 构建产物在 @dcloudio/uni-app-x 下的类型检查
 └── package.json
 ```
 
 ## 常用脚本
 
-| 命令 | 说明 |
-| --- | --- |
-| `pnpm build` | 用 [tsdown](./tsdown.config.ts) 构建，产物输出到 `dist/`（ESM + CJS + 类型声明），转译目标为 `ES2017` |
-| `pnpm check` | 用 [ultracite](https://ultracite.dev)（底层 Biome）检查格式和 lint，只报不改 |
-| `pnpm fix` | 同上去修，能自动改的都改掉，改完有问题的直接报错退出 |
-| `pnpm typecheck` | `tsc --noEmit`，按 [tsconfig.json](./tsconfig.json) 检查类型 |
-| `pnpm release` | 用 [bumpp](https://github.com/antfu/bumpp) 交互式打 tag，触发发布流程 |
+| 命令                       | 说明                                                                                                                    |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `pnpm build`               | 用 [tsdown](./tsdown.config.ts) 构建，产物输出到 `dist/`（ESM + CJS + 类型声明），转译目标为 `ES2017`                   |
+| `pnpm check`               | 用 [ultracite](https://ultracite.dev)（底层 Biome）检查格式和 lint，只报不改                                            |
+| `pnpm fix`                 | 同上去修，能自动改的都改掉，改完有问题的直接报错退出                                                                    |
+| `pnpm typecheck`           | `tsc --noEmit`，按 [tsconfig.json](./tsconfig.json) 检查类型                                                            |
+| `pnpm typecheck:uni-app-x` | 在 [@dcloudio/uni-app-x](https://www.npmjs.com/package/@dcloudio/uni-app-x) 类型下检查源码和 `dist/`，先跑 `pnpm build` |
+| `pnpm release`             | 用 [bumpp](https://github.com/antfu/bumpp) 交互式打 tag，触发发布流程                                                   |
 
-CI 跑的就是 `pnpm build`、`pnpm check`、`pnpm typecheck` 这三条，提交前先在本地跑一遍能省一轮等待。
+CI 跑的就是 `pnpm build`、`pnpm check`、`pnpm typecheck`、`pnpm typecheck:uni-app-x` 这四条，提交前先在本地跑一遍能省一轮等待。
 
 监听模式用 `pnpm build --watch`。写成 `pnpm build -- --watch` 会把 `--` 原样传给 tsdown，结果是原地构建一次就退出，进不了监听。
 

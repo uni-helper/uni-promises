@@ -3,17 +3,47 @@
 # @uni-helper/uni-promises
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/uni-helper/uni-promises@main/logo.svg" alt="logo" width="256" height="256" />
+  <img
+    src="https://cdn.jsdelivr.net/gh/uni-helper/uni-promises@main/logo.svg"
+    alt="logo"
+    width="256"
+    height="256"
+  >
 </p>
 
 <p align="center">
-  <a href="https://github.com/uni-helper/uni-promises/blob/main/LICENSE"><img src="https://img.shields.io/github/license/uni-helper/uni-promises?style=for-the-badge&labelColor=005947&color=eee" alt="License"></a>
-  <a href="https://github.com/uni-helper/uni-promises/stargazers"><img src="https://img.shields.io/github/stars/uni-helper/uni-promises?style=for-the-badge&labelColor=005947&color=eee" alt="GitHub Stars"></a>
-  <a href="https://npmx.dev/package/@uni-helper/uni-promises"><img src="https://img.shields.io/npm/v/@uni-helper/uni-promises?style=for-the-badge&labelColor=005947&color=eee" alt="NPM version"></a>
-  <a href="https://npmx.dev/package/@uni-helper/uni-promises"><img src="https://img.shields.io/npm/dm/@uni-helper/uni-promises?style=for-the-badge&labelColor=005947&color=eee" alt="npm downloads"></a>
+  <a href="https://github.com/uni-helper/uni-promises/blob/main/LICENSE"
+    ><img
+      src="https://img.shields.io/github/license/uni-helper/uni-promises?style=for-the-badge&labelColor=005947&color=eee"
+      alt="License"
+    ></a
+  >
+  <a href="https://github.com/uni-helper/uni-promises/stargazers"
+    ><img
+      src="https://img.shields.io/github/stars/uni-helper/uni-promises?style=for-the-badge&labelColor=005947&color=eee"
+      alt="GitHub Stars"
+    ></a
+  >
+  <a href="https://npmx.dev/package/@uni-helper/uni-promises"
+    ><img
+      src="https://img.shields.io/npm/v/@uni-helper/uni-promises?style=for-the-badge&labelColor=005947&color=eee"
+      alt="NPM version"
+    ></a
+  >
+  <a href="https://npmx.dev/package/@uni-helper/uni-promises"
+    ><img
+      src="https://img.shields.io/npm/dm/@uni-helper/uni-promises?style=for-the-badge&labelColor=005947&color=eee"
+      alt="npm downloads"
+    ></a
+  >
 </p>
 <p align="center">
-  <a href="https://github.com/ModyQyW"><img src="https://img.shields.io/badge/Author%20%26%20Maintainer-ModyQyW-blue?style=for-the-badge" alt="Author & Maintainer"></a>
+  <a href="https://github.com/ModyQyW"
+    ><img
+      src="https://img.shields.io/badge/Author%20%26%20Maintainer-ModyQyW-blue?style=for-the-badge"
+      alt="Author & Maintainer"
+    ></a
+  >
 </p>
 
 `uni-app` promise 化的 API。要求 `node >= 14.18`。
@@ -31,6 +61,15 @@ npm install @uni-helper/uni-promises
 ```
 
 不考虑支持 `uni_modules`。
+
+### uni-app x
+
+从 `0.6.0` 起，类型声明同时适配 `@dcloudio/types` 和 `@dcloudio/uni-app-x`。运行时代码不依赖 uni-app 版本。
+
+- App 端：只有 uni-app x 蒸汽模式可以直接使用 npm 包。VDOM 模式的 App 端运行 UTS，不能使用本包。
+- Web 和小程序：可以直接使用。
+- `uni.getBatteryInfo`：先安装 `uni-getbatteryinfo` 插件。uni-app x 的类型包没有内置它的类型，所以 uni-app x 下的返回类型是 `never`。
+- 地图上下文：uni-app x 只提供部分方法。`createMapContext` 只 Promise 化平台实际提供的方法。缺失的方法保持原样。
 
 ## 使用
 
@@ -125,7 +164,8 @@ const { longitude, latitude } = await context.getCenterLocation({});
 - [getNetworkType](./src/getNetworkType/index.ts)
 - [getProvider](./src/getProvider/index.ts)
 - [getPushClientId](./src/getPushClientId/index.ts)
-- [getRecordManager](./src/getRecordManager/index.ts)
+- [getRecorderManager](./src/getRecorderManager/index.ts)
+- [getRecordManager](./src/getRecordManager/index.ts)（已废弃，使用 `getRecorderManager`）
 - [getSavedFileInfo](./src/getSavedFileInfo/index.ts)
 - [getSavedFileList](./src/getSavedFileList/index.ts)
 - [getScreenBrightness](./src/getScreenBrightness/index.ts)
