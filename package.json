@@ -26,6 +26,7 @@
     "email": "wurui.dev@gmail.com",
     "url": "https://modyqyw.top"
   },
+  "sideEffects": false,
   "type": "module",
   "exports": {
     ".": {
@@ -49,8 +50,9 @@
     "fix": "ultracite fix",
     "prepublishOnly": "pnpm run build",
     "release": "bumpp --all",
-    "typecheck": "tsc --noEmit",
     "typecheck:uni-app-x": "node scripts/check-uni-app-x.ts"
+    "test": "pnpm build && node --test test/",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@dcloudio/types": "^3.4.32"

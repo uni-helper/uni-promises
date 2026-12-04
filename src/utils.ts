@@ -11,9 +11,8 @@ import type {
 export function noop() {}
 
 // 公开的 Promise 化签名统一写成 `Promisified<typeof uni.xxx>`。
-// 原因：uni-app 和 uni-app x 的类型名不同。
-// 例如 uni-app 用 `UniApp.RequestOptions`，uni-app x 用全局的 `RequestOptions<T>`。
-// 这样 dist 的 d.ts 只包含相对 `uni` 的表达式，两套类型包都能解析。
+// 不要把 `UniApp.*` 的具体类型名写死，否则声明会绑定当前类型包版本。
+// 从 `uni` 的方法签名推导后，dist 的 d.ts 只包含相对 `uni` 的表达式。
 // biome-ignore lint/suspicious/noExplicitAny: Work as expected.
 export type Promisified<F extends (...args: any) => void> = (
   ...args: Parameters<F>
@@ -23,6 +22,7 @@ export type Promisified<F extends (...args: any) => void> = (
 
 // 把回调式 uni API 包装成 Promise。
 // 它保留调用方传入的 success 和 fail 回调，并用 resolve 和 reject 衔接 Promise。
+// 它把第一个参数换成带回调的 options，其余参数原样传给原生 API。
 // Promise 的值从 success 回调的入参推导，所以每个 API 不用手写返回类型。
 // biome-ignore lint/suspicious/noExplicitAny: Work as expected.
 export function promisify<F extends (...args: any) => void>(callback: F) {
@@ -32,19 +32,23 @@ export function promisify<F extends (...args: any) => void>(callback: F) {
     return new Promise<
       Parameters<NonNullable<NonNullable<Options>["success"]>>[0]
     >((resolve, reject) => {
-      callback({
-        ...options,
-        // biome-ignore lint/suspicious/noExplicitAny: Work as expected.
-        fail: (error: any) => {
-          options?.fail?.(error);
-          reject(error);
+      // TypeScript 不能在替换首项后展开泛型参数元组。
+      (callback as unknown as (options: unknown, ...rest: unknown[]) => void)(
+        {
+          ...options,
+          // biome-ignore lint/suspicious/noExplicitAny: Work as expected.
+          fail: (error: any) => {
+            options?.fail?.(error);
+            reject(error);
+          },
+          // biome-ignore lint/suspicious/noExplicitAny: Work as expected.
+          success: (result: any) => {
+            options?.success?.(result);
+            resolve(result);
+          },
         },
-        // biome-ignore lint/suspicious/noExplicitAny: Work as expected.
-        success: (result: any) => {
-          options?.success?.(result);
-          resolve(result);
-        },
-      });
+        ...args.slice(1)
+      );
     });
   };
 }

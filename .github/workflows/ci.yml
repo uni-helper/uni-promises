@@ -47,5 +47,5 @@ jobs:
       - name: Typecheck
         run: pnpm run typecheck
 
-      - name: Typecheck uni-app-x
-        run: pnpm run typecheck:uni-app-x
+      - name: Test
+        run: pnpm run test

@@ -23,6 +23,15 @@ jobs:
           cache: true
           require-lockfile: true
 
+      - name: Test
+        run: pnpm run test
+
+      - name: Check
+        run: pnpm run check
+
+      - name: Typecheck
+        run: pnpm run typecheck
+
       - name: GitHub Release
         run: pnpx changelogithub
         env:
