@@ -12,7 +12,7 @@
 - test: 新增 `pnpm test`。测试覆盖 Promise 化、task 方法和地图上下文
 - perf: 声明 `sideEffects: false`，构建工具可以删除未使用的封装
 - build: 移除 `@dcloudio/uni-app-x` 开发依赖、`typecheck:uni-app-x` 脚本和对应的 tsconfig
-- ci: 移除 uni-app x 类型检查步骤。CI 和发布流程加入测试
+- ci: 移除 uni-app x 类型检查步骤。CI 加入测试
 - docs: 按蒸汽模式更新注释和文档
 
 ## 0.6.0 (2026-12-03)
