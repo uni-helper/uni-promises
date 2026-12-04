@@ -1,7 +1,6 @@
-// 从全局 `uni` 推导类型。不要写 `UniApp.*` 或 `UniNamespace.*` 里的请求类型名。
-// uni-app 的类型包叫 RequestOptions、UploadFileOption 等。
-// uni-app x 的类型包叫 RequestOptions<T>、UploadFileOptions 等。
-// 两套名字只有 `uni` 对象上的方法签名相同，所以从签名反推。
+// 从全局 `uni` 推导类型。不要把 `UniApp.*` 或 `UniNamespace.*` 的请求类型名写死。
+// `@dcloudio/types` 的请求类型叫 RequestOptions、UploadFileOption 等。
+// 直接引用这些名字会把声明绑定到当前版本，所以从 `uni` 的方法签名反推。
 type UniRequestOptions = Parameters<typeof uni.request>[0];
 type UniRequestResult = Parameters<
   NonNullable<UniRequestOptions["success"]>

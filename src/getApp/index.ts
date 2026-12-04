@@ -1,9 +1,8 @@
 // `getApp` 是全局函数。这里换一个导出名，避免遮蔽模块作用域里的同名函数。
 // 拿不到 App 实例时，`getApp()` 会直接报错。这里用 Promise 包一层，把错误转成 reject。
 
-// uni-app 的 getApp 接受 `{ allowDefault: true }`。uni-app x 的 getApp 没有参数。
-// 从参数元组取第 0 项：uni-app 得到 options 类型，uni-app x 得到 undefined。
-type GetAppOptions = Parameters<typeof getApp>[number];
+// getApp 接受 `{ allowDefault: true }`。从参数元组取第 0 项，得到 options 类型。
+type GetAppOptions = Parameters<typeof getApp>[0];
 type AppInstance = ReturnType<typeof getApp>;
 
 /**
@@ -16,7 +15,7 @@ type AppInstance = ReturnType<typeof getApp>;
 const _getApp: (options?: GetAppOptions) => Promise<AppInstance> = (options) =>
   new Promise<AppInstance>((resolve, reject) => {
     try {
-      // uni-app x 的 getApp 忽略多余参数。这里统一按带 options 的形式调用。
+      // 统一按带 options 的形式调用。
       resolve((getApp as (options?: GetAppOptions) => AppInstance)(options));
     } catch (error) {
       reject(error);

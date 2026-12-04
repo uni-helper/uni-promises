@@ -202,9 +202,6 @@ importers:
       '@biomejs/biome':
         specifier: ^2.6.9
         version: 2.6.9
-      '@dcloudio/uni-app-x':
-        specifier: ^0.7.140
-        version: 0.7.140
       '@tsconfig/node26':
         specifier: ^26.0.2
         version: 26.0.2
@@ -322,9 +319,6 @@ packages:
 
   '@dcloudio/types@3.4.32':
     resolution: {integrity: sha512-sjhbkjUKxoym8KLEnyeXxCsxvRlBc7Bd/kNSZZRLj+lewS384bDPtq/x5FZ4iG+NrnzDmg3+HyiwV5u5vu2reQ==}
-
-  '@dcloudio/uni-app-x@0.7.140':
-    resolution: {integrity: sha512-Rr53ozEOjJTakKW4XBM0R6jwsXkJZAQU8tVqlSwyzYc7wcFNwAmUTyoiCVjqgG77PJaLnMt32SCwze+/pOsyRA==}
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -1040,8 +1034,6 @@ snapshots:
       sisteransi: 1.0.5
 
   '@dcloudio/types@3.4.32': {}
-
-  '@dcloudio/uni-app-x@0.7.140': {}
 
   '@nodelib/fs.scandir@2.1.5':
     dependencies:

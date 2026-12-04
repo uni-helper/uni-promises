@@ -1,15 +1,15 @@
 # uni-promises
 
-`@uni-helper/uni-promises` 把 uni-app 的回调式 API 封装成 Promise,发布为单一 npm 包。仓库没有子包:`pnpm-workspace.yaml` 没有 `packages:` 字段,只承载 pnpm 的 `configDependencies` 与 `minimumReleaseAgeExclude`。
+`@uni-helper/uni-promises` 把 uni-app 的回调式 API 封装成 Promise,发布为单一 npm 包。仓库没有子包:`pnpm-workspace.yaml` 没有 `packages:` 字段,只承载 pnpm 的 `configDependencies`。
 
 ## Project
 
-- 语言:TypeScript(`strict: true`),`tsconfig.json` 继承 `@tsconfig/node26`,类型检查按 ESNext,`types` 只开 `@dcloudio/types` 和 `node`,模块解析 `Bundler`。`tsconfig.uni-app-x.json` 换用 `@dcloudio/uni-app-x`。
+- 语言:TypeScript(`strict: true`),`tsconfig.json` 继承 `@tsconfig/node26`,类型检查按 ESNext,`types` 只开 `@dcloudio/types` 和 `node`,模块解析 `Bundler`。类型声明面向 uni-app 和 uni-app x 蒸汽模式(TypeScript),两者共用 `@dcloudio/types`。
 - 构建:tsdown 输出 ESM + CJS + dts 到 `dist/`,运行时代码转译到 `es2017`;`uni.*` 是运行时全局(由用户项目里的 uni-app 编译插件处理),不在打包范围。`files: ["dist"]`,`exports` 只有 `.`。
 - Node:开发用 `26`(`.node-version`);发布包 `engines.node` 是 `>=14.18`。两者用途不同,别混改。
 - 包管理器:pnpm `12.25.1`(`packageManager` 固定),经 Corepack 启用,不要用 npm/yarn 装依赖。
-- 依赖:唯一 dependencies 是 `@dcloudio/types`(uni-app 的类型来源);devDependencies 的 `@dcloudio/uni-app-x` 只用于检查 uni-app x 类型,不随包发布。peerDependencies 只有 `typescript`(optional)。src 和 dist 的运行时、类型都不引用 vue,对 Vue 2 和 Vue 3 项目都可用,不要加回 vue peer。
-- 无测试框架、无 Git hooks、无 `prepare` 脚本;质量闸门是 build + check + typecheck + typecheck:uni-app-x,CI(`.github/workflows/ci.yml`)在 ubuntu/macos/windows × Node 22/24/26 矩阵上跑这四条。
+- 依赖:唯一 dependencies 是 `@dcloudio/types`(uni-app 与 uni-app x 蒸汽模式的类型来源)。不支持 uni-app x VDOM 模式的 UTS,不要再加 `@dcloudio/uni-app-x`。peerDependencies 只有 `typescript`(optional)。src 和 dist 的运行时、类型都不引用 vue,对 Vue 2 和 Vue 3 项目都可用,不要加回 vue peer。
+- 测试用 Node 内置的 `node:test`,测试文件在 `test/`,对象是构建产物 `dist/`。无 Git hooks、无 `prepare` 脚本;质量闸门是 build + check + typecheck + test,CI(`.github/workflows/ci.yml`)在 ubuntu/macos/windows × Node 22/24/26 矩阵上跑这四条。
 
 ## Commands
 
@@ -18,12 +18,12 @@ pnpm build        # tsdown 构建到 dist/(ESM + CJS + dts)
 pnpm check        # ultracite(底层 Biome)lint + 格式,只报不改
 pnpm fix          # 同上并自动修复,只应用 safe 修复,unsafe 问题会报错退出
 pnpm typecheck    # tsc --noEmit
-pnpm typecheck:uni-app-x # 在 @dcloudio/uni-app-x 类型下检查源码和 dist;先跑 pnpm build
+pnpm test         # 先构建,再用 node:test 测试 dist
 pnpm release      # bumpp 交互式选版本打 tag;推 tag 触发 release.yml(生成 GitHub Release 并发布 npm)
 ```
 
 - 监听构建用 `pnpm build --watch`;写成 `pnpm build -- --watch` 会把 `--` 原样传给 tsdown,变成单次构建后退出。
-- 没有 hooks,提交前自己跑 `pnpm build && pnpm check && pnpm typecheck && pnpm typecheck:uni-app-x`,和 CI 四步一致。`scripts/check-uni-app-x.ts` 会过滤 `@dcloudio/uni-app-x` 自身 d.ts 缺少 UTS/Vue 全局造成的错误,只让本仓库文件的错误决定退出码。
+- 没有 hooks,提交前自己跑 `pnpm build && pnpm check && pnpm typecheck && pnpm test`,和 CI 四步一致。
 
 ## Architecture
 
@@ -33,17 +33,18 @@ pnpm release      # bumpp 交互式选版本打 tag;推 tag 触发 release.yml(�
 | `src/utils.ts`           | `promisify`(回调→Promise 泛型包装)、`Promisified`(公开签名用的 Promise 化类型)、`mountTaskMethodToPromise`(task 的事件方法挂到 Promise)、`noop`(complete 占位) |
 | `src/types.ts`           | task 类 Promise 类型:`TaskPromise`、`RequestPromise`、`UploadFilePromise`、`DownloadFilePromise`                                                               |
 | `src/<apiName>/index.ts` | 每个 uni API 一个目录,多数是 `promisify(uni.<apiName>)` 一行封装                                                                                               |
+| `test/index.test.mjs`    | 用 `node:test` 测试 `dist/` 的 Promise 化、task 方法和地图上下文                                                                                               |
 
 大多数回调式 API 一行搞定;有三种例外,新增同类 API 时照抄现有实现:
 
 - **task 类**(`src/request`、`src/uploadFile`、`src/downloadFile`):原生返回带 `onProgressUpdate` / `onHeadersReceived` / `onChunkReceived` / `abort` 的 task,单纯 promisify 会丢。手写 `new Promise`,重写 `success` / `fail` 时保留调用方传入的回调,`complete` 用 `noop` 兜底,再 `mountTaskMethodToPromise` 把 task 方法绑到 Promise 上;返回类型用 `src/types.ts` 里对应的 Promise 类型。
-- **上下文类**(`src/createMapContext`):`uni.createMapContext` 是同步调用,这里用 `new Promise` 包一层;遍历 `MAP_CONTEXT_METHODS`,只 `promisify(x.bind(context))` 平台实际提供的方法——不 bind 会丢 `this`,缺失的方法(uni-app x 只提供一部分)保持原样。公开类型用映射类型把回调式方法改成返回 Promise 的属性。
+- **上下文类**(`src/createMapContext`):`uni.createMapContext` 是同步调用,这里用 `new Promise` 包一层;遍历 `MAP_CONTEXT_METHODS`,只 `promisify(x.bind(context))` 平台实际提供的方法——不 bind 会丢 `this`,平台未提供或类型包未声明的方法保持原样。公开类型用映射类型把回调式方法改成返回 Promise 的属性。
 - **`src/getApp`**:同步全局函数,拿不到 App 实例会直接抛错;内部改名 `_getApp` 避免遮蔽全局,原样透传 `{ allowDefault: true }` 这类 options,`try/catch` 把错误转成 reject。
 
-uni-app x 的类型包与 `@dcloudio/types` 类型名不同:`UniApp.RequestOptions` 对全局 `RequestOptions<T>`,地图上下文类型也只有一套。所以公开签名不写 `UniApp.*` / `UniNamespace.*` 的具体类型名:
+`@dcloudio/types` 的类型名可能随版本变化。所以公开签名不写 `UniApp.*` / `UniNamespace.*` 的具体类型名:
 
-- `promisify` 包装一律标注 `Promisified<typeof uni.<api>>`;直接返回 `uni.*` 的封装标注 `ReturnType<typeof uni.<api>>`;请求参数、task 从 `Parameters<typeof uni.*>` 推导。这样 dist 的 d.ts 只包含相对 `uni` 的表达式,两套类型包都能解析。
-- 改动封装后先 `pnpm build`,再跑 `pnpm typecheck:uni-app-x`。
+- `promisify` 包装一律标注 `Promisified<typeof uni.<api>>`;直接返回 `uni.*` 的封装标注 `ReturnType<typeof uni.<api>>`;请求参数、task 从 `Parameters<typeof uni.*>` 推导。这样 dist 的 d.ts 只包含相对 `uni` 的表达式,不绑定类型包的版本。
+- 改动封装后跑 `pnpm build` 和 `pnpm typecheck`。
 
 不变量:一个 API 必须三处同步——`src/<apiName>/` 目录、`src/index.ts` 按字母序追加 `export * from`、`README.md` API 列表按字母序补链接。dist 由 `src/index.ts` 生成,漏掉 export 的 API 包里根本不存在,README 列了它会直接误导用户。
 

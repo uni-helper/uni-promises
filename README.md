@@ -64,12 +64,12 @@ npm install @uni-helper/uni-promises
 
 ### uni-app x
 
-从 `0.6.0` 起，类型声明同时适配 `@dcloudio/types` 和 `@dcloudio/uni-app-x`。运行时代码不依赖 uni-app 版本。
+本包支持 uni-app x 蒸汽模式。蒸汽模式用 TypeScript 开发，类型来自 `@dcloudio/types`。详见 [uni-app x 文档](https://doc.dcloud.net.cn/uni-app-x/)。
 
-- App 端：只有 uni-app x 蒸汽模式可以直接使用 npm 包。VDOM 模式的 App 端运行 UTS，不能使用本包。
+- App 端：只有蒸汽模式可以直接使用 npm 包。VDOM 模式运行 UTS，不能使用本包。
 - Web 和小程序：可以直接使用。
-- `uni.getBatteryInfo`：先安装 `uni-getbatteryinfo` 插件。uni-app x 的类型包没有内置它的类型，所以 uni-app x 下的返回类型是 `never`。
-- 地图上下文：uni-app x 只提供部分方法。`createMapContext` 只 Promise 化平台实际提供的方法。缺失的方法保持原样。
+- `uni.getBatteryInfo`：uni-app x 中需要先安装 `uni-getbatteryinfo` 插件。
+- 地图上下文：部分方法只由特定平台提供。`createMapContext` 只 Promise 化平台实际提供的方法。缺失的方法保持原样。
 
 ## 使用
 
@@ -261,7 +261,7 @@ const { longitude, latitude } = await context.getCenterLocation({});
 - [vibrateShort](./src/vibrateShort/index.ts)
 - [writeBLECharacteristicValue](./src/writeBLECharacteristicValue/index.ts)
 
-这些没有封装：不走 `success` 回调的 API（同步方法、`on*` / `off*` 事件监听、`createAnimation` 这类返回实例对象的方法），以及 `hideToast`、`hideLoading`、`stopPullDownRefresh`、`hideKeyboard`、`closeAuthView`。后五个官方类型里没有 options 对象，推不出返回值，直接调用 `uni.*` 就行。
+没有封装的 API 分两类。一类不走 `success` 回调：`xxxSync` 同步方法、`on*` / `off*` 事件监听、`createAnimation` 等。另一类是 `hideToast`、`hideLoading`、`stopPullDownRefresh`、`hideKeyboard`、`closeAuthView`：官方类型里没有 options 对象，推不出返回值。直接调用 `uni.*` 即可。
 
 ## 构建
 

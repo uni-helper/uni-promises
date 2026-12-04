@@ -50,7 +50,6 @@
     "fix": "ultracite fix",
     "prepublishOnly": "pnpm run build",
     "release": "bumpp --all",
-    "typecheck:uni-app-x": "node scripts/check-uni-app-x.ts"
     "test": "pnpm build && node --test test/",
     "typecheck": "tsc --noEmit"
   },
@@ -59,7 +58,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
-    "@dcloudio/uni-app-x": "^0.7.140",
     "@tsconfig/node26": "^26.0.2",
     "@types/node": "^26.6.11",
     "bumpp": "^12.3.0",

@@ -3,8 +3,7 @@ import { promisify } from "../utils";
 // 官方类型里，地图上下文的方法都用回调。
 // 调用方法时要写 `success`，才能拿到结果。
 // 这里用映射类型，把方法改成返回 Promise。Promise 的值就是 `success` 回调的入参。
-// 不要逐个写 `UniApp.MapContextXxxOptions`：uni-app x 的类型包没有这些名字。
-// uni-app x 也只提供部分方法。
+// 不要逐个写 `UniApp.MapContextXxxOptions`：这些名字只覆盖部分平台。
 type SuccessCallback<Options> = Options extends { success?: infer Callback }
   ? NonNullable<Callback>
   : never;
@@ -19,7 +18,7 @@ type PromisifiedMethod<
   ? Context[Name] extends (options: infer Options) => void
     ? (options: Options) => Promise<SuccessResult<Options>>
     : never
-  : // uni-app x 没有的方法保留原名，但不允许调用。这样不会把不存在的 API 当成可用。
+  : // 类型包没有声明的方法保留原名，但不允许调用。这样不会把不存在的 API 当成可用。
     (options: never) => Promise<never>;
 
 type MapContextMethodName =
@@ -95,7 +94,7 @@ export const createMapContext = (mapId: string, componentInstance?: any) =>
       const target = context as unknown as Record<string, unknown>;
       for (const name of MAP_CONTEXT_METHODS) {
         const method = target[name];
-        // uni-app x 只提供部分方法。缺失的方法保持原样，避免 bind 失败让整次调用 reject。
+        // 部分平台只提供部分方法。缺失的方法保持原样，避免 bind 失败让整次调用 reject。
         if (typeof method === "function") {
           target[name] = promisify(method.bind(context));
         }

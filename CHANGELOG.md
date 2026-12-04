@@ -1,5 +1,15 @@
 # 改动日志
 
+## 未发布
+
+- feat: 只支持 uni-app x 蒸汽模式（TypeScript）。移除 VDOM 模式和 UTS 的类型支持
+- fix: `promisify` 透传其余参数。canvas API 的 `componentInstance` 不再丢失
+- test: 新增 `pnpm test`。测试覆盖 Promise 化、task 方法和地图上下文
+- perf: 声明 `sideEffects: false`，构建工具可以删除未使用的封装
+- build: 移除 `@dcloudio/uni-app-x` 开发依赖、`typecheck:uni-app-x` 脚本和对应的 tsconfig
+- ci: 移除 uni-app x 类型检查步骤。CI 和发布流程加入测试
+- docs: 按蒸汽模式更新注释和文档
+
 ## 0.6.0 (2026-12-03)
 
 - feat: 适配 uni-app x。类型声明同时兼容 `@dcloudio/types` 和 `@dcloudio/uni-app-x`
