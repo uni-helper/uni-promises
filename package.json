@@ -50,7 +50,7 @@
     "fix": "ultracite fix",
     "prepublishOnly": "pnpm run build",
     "release": "bumpp --all",
-    "test": "pnpm build && node --test test/",
+    "test": "pnpm build && node --test test/index.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
