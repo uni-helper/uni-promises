@@ -1,6 +1,6 @@
 # 改动日志
 
-## 未发布
+## 0.6.1 (2026-12-04)
 
 - feat: 只支持 uni-app x 蒸汽模式（TypeScript）。移除 VDOM 模式和 UTS 的类型支持
 - fix: `promisify` 透传其余参数。canvas API 的 `componentInstance` 不再丢失
