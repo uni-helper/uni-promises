@@ -13,6 +13,14 @@ type UniUploadFileOptions = Parameters<typeof uni.uploadFile>[0];
 type UniUploadFileResult = Parameters<
   NonNullable<UniUploadFileOptions["success"]>
 >[0];
+type UniSocketTask = ReturnType<typeof uni.connectSocket>;
+
+/**
+ * `connectSocket` 返回的 Promise。
+ * 它挂载原生 SocketTask 的方法。
+ */
+export type ConnectSocketPromise<T = { errMsg: string }> = Promise<T> &
+  UniSocketTask;
 
 /**
  * 通用任务 Promise。

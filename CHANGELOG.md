@@ -1,5 +1,10 @@
 # 改动日志
 
+## 0.6.2 (2026-12-04)
+
+- fix: `connectSocket` 返回的 Promise 挂载 SocketTask 的方法。可以在 `await` 前订阅消息
+- docs: 更新注释和文档
+
 ## 0.6.1 (2026-12-04)
 
 - feat: 只支持 uni-app x 蒸汽模式（TypeScript）。移除 VDOM 模式和 UTS 的类型支持

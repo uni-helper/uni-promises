@@ -1,4 +1,5 @@
 import type {
+  ConnectSocketPromise,
   DownloadFilePromise,
   RequestPromise,
   UploadFilePromise,
@@ -53,6 +54,19 @@ export function promisify<F extends (...args: any) => void>(callback: F) {
   };
 }
 
+// 把 task 的方法挂到 Promise 上。
+// 只挂 task 实际提供的方法。不同 task 的同名方法签名不同。
+function mountMethods(task: object, target: object, names: readonly string[]) {
+  const source = task as Record<string, unknown>;
+  const promise = target as Record<string, unknown>;
+  for (const name of names) {
+    const method = source[name];
+    if (typeof method === "function") {
+      promise[name] = method.bind(task);
+    }
+  }
+}
+
 // 把 task 的事件监听和 abort 挂到返回的 Promise 上。
 // 这样调用方在 await 之外也能订阅进度和响应头，也能取消任务。
 // 用法与原生 uni.request、uploadFile、downloadFile 返回 task 时一致。
@@ -63,25 +77,37 @@ export function mountTaskMethodToPromise<T = { errMsg: string }>(
   if (!(task && promise)) {
     return;
   }
-  const source = task as Record<string, unknown>;
-  for (const fn of [
+  mountMethods(task, promise, [
     "onHeadersReceived",
     "offHeadersReceived",
     "onChunkReceived",
     "offChunkReceived",
     "onProgressUpdate",
     "offProgressUpdate",
-  ] as const) {
-    const method = source[fn];
-    if (typeof method === "function") {
-      // @ts-expect-error 各任务的同名方法签名不同，统一挂到 Promise 上
-      promise[fn] = method.bind(task);
-    }
-  }
+  ]);
   promise.abort = () => {
     if (task && "abort" in task && typeof task.abort === "function") {
       task.abort();
     }
     return promise;
   };
+}
+
+// 把 SocketTask 的方法挂到 connectSocket 返回的 Promise 上。
+// 这样调用方在 await 前就能订阅消息和发送数据。
+export function mountSocketTaskToPromise<T = { errMsg: string }>(
+  task?: object,
+  promise?: ConnectSocketPromise<T>
+) {
+  if (!(task && promise)) {
+    return;
+  }
+  mountMethods(task, promise, [
+    "send",
+    "close",
+    "onOpen",
+    "onClose",
+    "onError",
+    "onMessage",
+  ]);
 }

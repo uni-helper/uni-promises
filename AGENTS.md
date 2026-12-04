@@ -27,17 +27,18 @@ pnpm release      # bumpp 交互式选版本打 tag;推 tag 触发 release.yml(�
 
 ## Architecture
 
-| 路径                     | 职责                                                                                                                                                           |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/index.ts`           | 桶文件,按字母序 `export * from` 全部 API 目录,外加 `./types` 和 `./utils`                                                                                      |
-| `src/utils.ts`           | `promisify`(回调→Promise 泛型包装)、`Promisified`(公开签名用的 Promise 化类型)、`mountTaskMethodToPromise`(task 的事件方法挂到 Promise)、`noop`(complete 占位) |
-| `src/types.ts`           | task 类 Promise 类型:`TaskPromise`、`RequestPromise`、`UploadFilePromise`、`DownloadFilePromise`                                                               |
-| `src/<apiName>/index.ts` | 每个 uni API 一个目录,多数是 `promisify(uni.<apiName>)` 一行封装                                                                                               |
-| `test/index.test.mjs`    | 用 `node:test` 测试 `dist/` 的 Promise 化、task 方法和地图上下文                                                                                               |
+| 路径                     | 职责                                                                                                                                                                                                                      |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/index.ts`           | 桶文件,按字母序 `export * from` 全部 API 目录,外加 `./types` 和 `./utils`                                                                                                                                                 |
+| `src/utils.ts`           | `promisify`(回调→Promise 泛型包装)、`Promisified`(公开签名用的 Promise 化类型)、`mountTaskMethodToPromise`(task 的事件方法挂到 Promise)、`mountSocketTaskToPromise`(SocketTask 的方法挂到 Promise)、`noop`(complete 占位) |
+| `src/types.ts`           | task 类 Promise 类型:`TaskPromise`、`RequestPromise`、`UploadFilePromise`、`DownloadFilePromise`、`ConnectSocketPromise`                                                                                                  |
+| `src/<apiName>/index.ts` | 每个 uni API 一个目录,多数是 `promisify(uni.<apiName>)` 一行封装                                                                                                                                                          |
+| `test/index.test.mjs`    | 用 `node:test` 测试 `dist/` 的 Promise 化、task 方法和地图上下文                                                                                                                                                          |
 
-大多数回调式 API 一行搞定;有三种例外,新增同类 API 时照抄现有实现:
+大多数回调式 API 一行搞定;有四种例外,新增同类 API 时照抄现有实现:
 
 - **task 类**(`src/request`、`src/uploadFile`、`src/downloadFile`):原生返回带 `onProgressUpdate` / `onHeadersReceived` / `onChunkReceived` / `abort` 的 task,单纯 promisify 会丢。手写 `new Promise`,重写 `success` / `fail` 时保留调用方传入的回调,`complete` 用 `noop` 兜底,再 `mountTaskMethodToPromise` 把 task 方法绑到 Promise 上;返回类型用 `src/types.ts` 里对应的 Promise 类型。
+- **socket 类**(`src/connectSocket`):原生返回 SocketTask。手写 `new Promise`,保留 `success` / `fail` 回调,再用 `mountSocketTaskToPromise` 挂载 `send`、`close`、`onOpen`、`onClose`、`onError`、`onMessage`。调用方在 `await` 前就能订阅消息。
 - **上下文类**(`src/createMapContext`):`uni.createMapContext` 是同步调用,这里用 `new Promise` 包一层;遍历 `MAP_CONTEXT_METHODS`,只 `promisify(x.bind(context))` 平台实际提供的方法——不 bind 会丢 `this`,平台未提供或类型包未声明的方法保持原样。公开类型用映射类型把回调式方法改成返回 Promise 的属性。
 - **`src/getApp`**:同步全局函数,拿不到 App 实例会直接抛错;内部改名 `_getApp` 避免遮蔽全局,原样透传 `{ allowDefault: true }` 这类 options,`try/catch` 把错误转成 reject。
 

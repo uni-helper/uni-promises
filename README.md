@@ -95,6 +95,21 @@ promise.onChunkReceived(({ data }) => {
 await promise;
 ```
 
+`connectSocket` 返回的 Promise 上挂着原生 SocketTask 的方法。可以在 `await` 前订阅消息和发送数据。
+
+```ts
+import { connectSocket } from "@uni-helper/uni-promises";
+
+const socket = connectSocket({ url: "wss://example.com" });
+
+socket.onMessage(({ data }) => {
+  // data 是收到的消息
+});
+
+await socket;
+socket.send({ data: "hello" });
+```
+
 `createMapContext`、`getApp` 这类 API 本身返回 Promise，解析出来的对象上的回调式方法也已经 Promise 化。
 
 ```ts

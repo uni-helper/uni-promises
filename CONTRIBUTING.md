@@ -34,7 +34,7 @@ pnpm install
 │   └── release.yml   # 推送 v* tag 时发 GitHub Release 并发布到 npm
 ├── src/
 │   ├── index.ts      # 桶文件，按字母序导出全部 API
-│   ├── utils.ts      # promisify、Promisified、mountTaskMethodToPromise、noop
+│   ├── utils.ts      # promisify、Promisified、mountTaskMethodToPromise、mountSocketTaskToPromise、noop
 │   ├── types.ts      # task 类 API 的 Promise 类型（TaskPromise 等）
 │   └── <apiName>/    # 每个 API 一个目录，内部 index.ts 即封装实现
 ├── test/
